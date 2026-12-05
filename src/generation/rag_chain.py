@@ -1,6 +1,5 @@
 
 from langchain_ollama import ChatOllama
-from retriever import search_documents
 
 
 # Qwen3 LLM 초기화
