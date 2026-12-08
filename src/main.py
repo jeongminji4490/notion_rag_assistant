@@ -1,6 +1,7 @@
 
 from rich.console import Console
 from rich.status import Status
+from generation.rag_chain import generate_answer
 
 console = Console()
 
