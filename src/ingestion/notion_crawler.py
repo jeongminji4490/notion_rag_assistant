@@ -10,8 +10,6 @@ from dotenv import load_dotenv
 # 1. Configuration
 # ==========================================
 
-BASE_DIR = Path(__file__).resolve().parent
-
 DATA_DIR.mkdir(exist_ok=True)
 
 load_dotenv(PROJECT_ROOT / ".env")
