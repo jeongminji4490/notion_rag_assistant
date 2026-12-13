@@ -3,7 +3,7 @@ import json
 import time
 import requests
 
-from pathlib import Path
+from paths import PROJECT_ROOT, DATA_DIR
 from dotenv import load_dotenv
 
 # ==========================================
@@ -11,11 +11,10 @@ from dotenv import load_dotenv
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
 
 DATA_DIR.mkdir(exist_ok=True)
 
-load_dotenv(BASE_DIR / ".env")
+load_dotenv(PROJECT_ROOT / ".env")
 
 API_TOKEN = os.getenv("NOTION_API_TOKEN")
 DATABASE_ID = os.getenv("NOTION_DATABASE_ID")

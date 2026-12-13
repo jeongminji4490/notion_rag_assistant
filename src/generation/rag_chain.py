@@ -1,14 +1,11 @@
-
 from langchain_ollama import ChatOllama
 from retrieval.retriever import search_documents
 
-
 # Qwen3 LLM 초기화
 llm = ChatOllama(
-    model="qwen3:14b",  # ollama list에서 확인한 모델명으로 변경
+    model="gemma3:12b",  # ollama list에서 확인한 모델명으로 변경
     temperature=0
 )
-
 
 def generate_answer(query):
     # 1. 질문과 관련된 문서 검색

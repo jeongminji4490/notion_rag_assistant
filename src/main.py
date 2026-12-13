@@ -1,10 +1,8 @@
-
 from rich.console import Console
 from rich.status import Status
 from generation.rag_chain import generate_answer
 
 console = Console()
-
 
 def main():
     console.print("[bold cyan]Notion AI Assistant[/bold cyan]")
@@ -36,3 +34,49 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# from ingestion.document_loader import load_documents
+# from ingestion.text_splitter import split_documents
+# from ingestion.vector_store import create_vector_store
+# from paths import DATA_DIR
+
+# def main():
+
+#     # ==========================================
+#     # 1. Notion JSON 로드 및 Document 변환
+#     # ==========================================
+
+#     json_path = DATA_DIR / "notion_blocks.json"
+
+#     print("1. Loading Notion documents...")
+
+#     documents = load_documents(json_path)
+
+#     print(f"Documents: {len(documents)}")
+
+
+#     # ==========================================
+#     # 2. Document Chunking
+#     # ==========================================
+
+#     print("\n2. Splitting documents into chunks...")
+
+#     chunks = split_documents(documents)
+
+#     print(f"Chunks: {len(chunks)}")
+
+
+#     # ==========================================
+#     # 3. Embedding 및 Vector DB 저장
+#     # ==========================================
+
+#     print("\n3. Creating vector store...")
+
+#     vectorstore = create_vector_store(chunks)
+
+#     print("\nVector DB creation completed!")
+
+
+# if __name__ == "__main__":
+#     main()

@@ -1,14 +1,11 @@
-
-# vector_store.py
-
+from paths import CHROMA_DIR
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
-
 
 def create_vector_store(chunks):
 
     embeddings = OllamaEmbeddings(
-        model="bge-m3"
+        model="qwen3-embedding:4b"
     )
 
     batch_size = 16
@@ -19,7 +16,7 @@ def create_vector_store(chunks):
     vectorstore = Chroma.from_documents(
         documents=first_batch,
         embedding=embeddings,
-        persist_directory="./chroma_db",
+        persist_directory=str(CHROMA_DIR),
         collection_name="notion_knowledge"
     )
 
