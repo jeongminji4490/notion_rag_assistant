@@ -1,0 +1,73 @@
+QMainWindow, QWidget#central {
+    background-color: #FFFFFF;
+    color: #37352F;
+}
+
+QFrame#header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E9E9E7;
+}
+
+QLabel#title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #37352F;
+}
+
+QLabel#subtitle, QLabel#statusLabel, QLabel#roleLabel {
+    font-size: 12px;
+    color: #787774;
+}
+
+QScrollArea, QWidget#chatContainer {
+    border: none;
+    background-color: #FFFFFF;
+}
+
+QFrame#userBubble {
+    background-color: #F7F7F5;
+    border: 1px solid #E9E9E7;
+    border-radius: 8px;
+}
+
+QFrame#aiBubble {
+    background-color: #FFFFFF;
+    border: 1px solid #E9E9E7;
+    border-radius: 8px;
+}
+
+QLabel#messageText {
+    font-size: 14px;
+    color: #37352F;
+}
+
+QFrame#inputContainer {
+    background-color: #FFFFFF;
+    border-top: 1px solid #E9E9E7;
+}
+
+QFrame#inputBox {
+    background-color: #F7F7F5;
+    border: 1px solid #E0E0DE;
+    border-radius: 10px;
+}
+
+QTextEdit#queryInput {
+    background-color: transparent;
+    border: none;
+    font-size: 14px;
+    color: #37352F;
+}
+
+QPushButton#sendBtn {
+    background-color: #37352F;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-weight: 600;
+}
+
+QPushButton#sendBtn:disabled {
+    background-color: #D3D3D1;
+}
