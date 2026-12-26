@@ -1,59 +1,71 @@
+<img width="950" height="530" alt="Screenshot 2026-12-26 at 8 28 39 PM" src="https://github.com/user-attachments/assets/c9798268-8187-49fe-b852-6d237c781208" />
+
 # Notion RAG Assistant
 
-A retrieval-augmented generation (RAG) project that collects pages from a Notion database, searches them locally, and answers questions with Ollama language models. Ragas is used to evaluate retrieval and answer quality.
+[![Language](https://img.shields.io/badge/language-Korean-green.svg)](README.ko.md)
+
+A RAG-based personal document search agent for Notion database pages.
+
+## 📌 Project Overview
+
+- Developed a personal document search agent powered by a local LLM to reduce external API costs and avoid transferring sensitive data to external services.
+- Introduced a RAG evaluation system using Ragas to quantitatively compare and evaluate answer quality across different models.
+
+- **Development Period**: 3 Days
 
 ## ✨ Key Features
 
-- Crawl Notion databases and child blocks
-- Convert pages into documents and chunks, then store them in ChromaDB
-- Retrieve relevant documents and generate Korean answers with Ollama
-- Evaluate retrieval and answer quality with Ragas, including a reference-page hit check
+**Question-based Document Search**
+
+- Generates answers by embedding user queries and retrieving the most relevant documents from a vector database built through data collection, parsing, and indexing.
 
 ## 🛠 Tech Stack
 
-| Layer | Technologies |
+| Layer | Stacks |
 | :--- | :--- |
 | **Language** | Python 3.12 |
-| **Data ingestion** | Notion API, LangChain |
-| **Embedding and vector store** | Ollama Embeddings (Qwen3-Embedding:4b), ChromaDB |
-| **Answer generation** | Ollama, LangChain (`ChatOllama`), Gemma3:12b |
-| **Evaluation** | Ragas, Qwen3:8b (judge LLM), Hugging Face BGE-M3 |
+| **GUI** | PySide6 |
+| **Data Ingestion** | Notion API, LangChain |
+| **Embedding & Vector Store** | Ollama Embeddings (Qwen3-Embedding:4b), ChromaDB |
+| **Answer Generation** | Ollama, LangChain (ChatOllama), Gemma3:12b |
+| **Evaluation** | RAGAS, Qwen3:8b (Judge LLM), Hugging Face BGE-M3 |
 
 ## Project Structure
 
 ```text
-.
-├── data/                          # Notion exports, evaluation dataset, and results
+├── data/                          # Notion data exports, evaluation dataset, and results
 ├── chroma_db/                     # Chroma vector database
 ├── src/
 │   ├── evaluation/
-│   │   └── evaluate_rag.py        # Run Ragas evaluations
+│   │   └── evaluate_rag.py        # Ragas evaluation script
 │   ├── generation/
-│   │   └── rag_chain.py           # Generate answers from retrieved context
+│   │   └── rag_chain.py           # Answer generation using retrieved context
 │   ├── ingestion/
 │   │   ├── notion_crawler.py      # Notion API crawler
-│   │   ├── document_loader.py     # Convert JSON pages to LangChain documents
+│   │   ├── document_loader.py     # Convert JSON data into LangChain documents
 │   │   ├── text_splitter.py       # Split documents into chunks
-│   │   └── vector_store.py        # Embed and store documents in Chroma
+│   │   └── vector_store.py        # Generate embeddings and store them in Chroma
 │   ├── retrieval/
 │   │   └── retriever.py           # Similarity search
 │   ├── main.py                    # Interactive CLI
-│   └── paths.py                   # Project and data paths
-├── .env                           # Local environment variables (create locally; ignored by Git)
+│   └── paths.py                   # Project root and data paths
+├── .env                           # Local environment variables (create manually, excluded from Git)
 └── requirements.txt
 ```
 
-`data/` and `chroma_db/` contain generated or private data and are excluded from Git. Prepare the required data files locally.
+- `data/` and `chroma_db/` store collected data and generated artifacts.
+- `notion_crawler.py` can be used to generate the JSON files required for conversion into LangChain Documents.
 
 ## Prerequisites
 
-- Python 3.12 recommended
+- Python 3.12 (recommended)
 - [Ollama](https://ollama.com/) installed and running
-- A Notion integration token and access to the target database
+- A Notion Integration token and access permissions for the target database
 
-### Create a virtual environment and install dependencies
+### Virtual Environment and Package Installation
 
-Run these commands from the repository root:
+- Run the following commands from the repository root.
+- `requirements.txt` includes dependencies required for RAG execution and evaluation.
 
 ```bash
 python3.12 -m venv .venv
@@ -61,9 +73,11 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### Download Ollama models
+### Ollama Model Setup
 
-Download the models used by the project:
+- Download the models used by the project.
+- The interactive application uses `gemma3:12b` for answer generation and `qwen3-embedding:4b` for embeddings.
+- For evaluation, `qwen3:14b` and `gemma3:12b` are compared as answer generation models, while `qwen3:8b` is used as the judge model.
 
 ```bash
 ollama pull gemma3:12b
@@ -72,77 +86,80 @@ ollama pull qwen3:14b
 ollama pull qwen3:8b
 ```
 
-The interactive app uses `gemma3:12b` for answer generation and `qwen3-embedding:4b` for embeddings. Evaluation compares `qwen3:14b` and `gemma3:12b`, using `qwen3:8b` as the judge model. The Hugging Face embedding model `BAAI/bge-m3` is downloaded on the first evaluation run.
-
 ## Environment Variables
 
-Create a `.env` file in the repository root and set the Notion credentials:
+- Create a `.env` file in the repository root and configure your Notion credentials.
 
-## Workflow
+## Execution Workflow
 
-Run commands from the `src/` directory. Using module execution keeps imports such as `paths`, `ingestion`, and `retrieval` consistent.
+- Run commands with the `src/` directory as the current working directory.
+- Using Python's module execution (`-m`) ensures consistent import paths for `paths`, `ingestion`, and `retrieval`.
 
-### 1. Crawl Notion data
+### 1. Notion Data Collection
 
-From the repository root:
+- Run the following command from the repository root:
 
 ```bash
 cd src
 python -m ingestion.notion_crawler
 ```
 
-The crawler writes:
+- `data/notion_pages.json`: Page metadata
+- `data/notion_blocks.json`: Page and block contents
 
-- `data/notion_pages.json`: page metadata
-- `data/notion_blocks.json`: pages and their block content
+### 2. Document Indexing
 
-### 2. Build the document index
+- Comment out the existing `main` function and uncomment the previously commented-out indexing code before execution.
+- Documents are loaded page by page and split into chunks with a chunk size of 800 characters and an overlap of 120 characters.
+- Embeddings and ChromaDB data are stored in the `chroma_db/` directory at the repository root.
 
-Temporarily comment out the interactive `main()` block and uncomment the ingestion/indexing code in `main.py`. Then run this from `src/`:
+### 3. Interactive Queries
+
+- After indexing is complete, run the application from the `src/` directory.
 
 ```bash
+# GUI
 python main.py
 ```
 
-Documents are loaded page by page and split into chunks of 800 characters with a 120-character overlap. Embeddings and the ChromaDB data are stored in the repository-root `chroma_db/` directory.
-
-### 3. Ask questions
-
-After building the index, run this from `src/`:
-
 ```bash
-python main.py
+# CLI
+python main.py --cli
 ```
 
-Enter a question to retrieve the top four documents and generate an answer. Enter `exit` or `quit` to stop.
+- Enter a question to retrieve the top 4 relevant documents and generate an answer.
 
-### 4. Evaluate with Ragas
+### 4. Ragas Evaluation
 
-Prepare `data/evaluation_dataset.json`, then run this from `src/`:
+- Prepare `data/evaluation_dataset.json` and run the following command from the `src/` directory.
 
 ```bash
 python -m evaluation.evaluate_rag
 ```
 
-Results are saved to `data/ragas_results.csv`. The evaluation currently reports:
+- Evaluation results are saved to `data/ragas_results.csv`.
 
-- `context_precision` and `context_recall`: relevance and coverage of the retrieved context against the reference answer
-- `page_id_hit`: whether the reference page appeared in the retrieved results
-- `faithfulness`: whether the answer is grounded in the retrieved context
-- `answer_relevancy`: whether the answer is relevant to the question
+Evaluation metrics:
 
-`page_id_hit` is a supplementary metric. Other pages may contain evidence for the answer, so do not use this score alone to judge retrieval quality.
+- `context_precision`: Measures the relevance of the retrieved context.
+- `context_recall`: Measures whether the retrieved context contains the information needed to answer the reference question.
+- `page_id_hit`: Checks whether the reference page is included in the retrieval results.
+- `faithfulness`: Measures how well the generated answer is grounded in the retrieved context.
+- `answer_relevancy`: Measures how relevant the generated answer is to the user's question.
 
-The required evaluation dataset fields are `question` and `reference`. `page_id` and `contexts` are optional.
-The evaluation script currently does not use `contexts` to calculate scores; it only reports and records the number of reference contexts.
+- `page_id_hit` was added as a supplementary metric to verify whether the expected reference page ID is included in the retrieval results.
+
+**Note**
+
+- `contexts` is not currently used for score calculation in the evaluation script. It is only used to display and record the number of reference contexts.
 
 ```json
 [
   {
     "page_id": "notion-page-id",
-    "question": "What process does the document describe?",
-    "contexts": ["Reference context or key evidence"],
-    "reference": "The reference answer to the question."
+    "question": "What procedure is described in the document?",
+    "contexts": ["Reference context or key supporting evidence"],
+    "reference": "Reference answer to the question"
   }
 ]
 ```
@@ -151,7 +168,7 @@ The evaluation script currently does not use `contexts` to calculate scores; it 
 
 ### RAGAS Evaluation: `max_tokens length limit`
 
-During the RAGAS evaluation process, the Judge LLM failed to generate a complete JSON response, resulting in the following error:
+During RAGAS evaluation, the Judge LLM failed to return the evaluation result in JSON format, resulting in the following error:
 
 ```text
 IncompleteOutputException(last_completion=response)
@@ -161,10 +178,10 @@ The output is incomplete due to a max_tokens length limit.
 
 ### Cause
 
-- The Thinking feature of the evaluation model (`qwen3:8b`) was enabled by default.
-- The model may have consumed a significant portion of the output token budget during its internal reasoning process, leaving insufficient tokens to complete the final JSON response.
+- The Thinking feature of the evaluation model, `qwen3:8b`, was enabled by default.
+- The model could consume a significant portion of the available tokens for internal reasoning before generating the final evaluation result, leaving insufficient tokens to complete the JSON response.
 
-To check the model's Thinking capability and default settings:
+The Thinking capability and its default configuration can be checked using Ollama:
 
 ```bash
 ollama show qwen3:8b
@@ -182,6 +199,7 @@ Capabilities
 ### Solution
 
 - Set the `reasoning_effort` parameter to `"none"` in `llm_factory()` to disable explicit Thinking output.
+- Only four samples were used in the actual evaluation dataset, and the evaluation involved a relatively simple comparison between the reference answer and a single context. Therefore, disabling Thinking was considered unlikely to significantly distort the evaluation results.
 
 ```python
 evaluator_llm = llm_factory(
@@ -195,11 +213,8 @@ evaluator_llm = llm_factory(
 )
 ```
 
-## Paths and Execution Notes
+## Path and Execution Notes
 
-- `src/paths.py` defines `DATA_DIR` and `CHROMA_DIR` relative to the repository root.
-- Run scripts as modules from `src/`, for example: `python -m evaluation.evaluate_rag`.
-- The interactive app requires an existing index in `chroma_db/`.
-- `.env`, `data/`, and `chroma_db/` may contain credentials, private data, or generated files. Review their contents before sharing.
-
-Read this in [Korean](README.ko.md).
+- `src/paths.py` manages `DATA_DIR` and `CHROMA_DIR` based on the repository root.
+- Execute scripts using the `src/` directory as the working directory and Python's module execution (e.g., `python -m evaluation.evaluate_rag`).
+- `.env`, `data/`, and `chroma_db/` may contain sensitive information or generated data. Always review their contents before sharing the repository.

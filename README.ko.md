@@ -1,8 +1,11 @@
+<img width="950" height="530" alt="Screenshot 2026-12-26 at 8 28 39 PM" src="https://github.com/user-attachments/assets/c9798268-8187-49fe-b852-6d237c781208" />
+
+
 # Notion RAG Assistant
 
 [![Language](https://img.shields.io/badge/language-English-green.svg)](README.md)
 
-Notion 데이터베이스 페이지 기반 RAG 에이전트
+Notion 데이터베이스 페이지 기반 RAG 에이전트 앱
 
 ## 📌 프로젝트 개요
 *   외부 API 사용 비용과 민감한 데이터의 외부 전송 부담을 줄이기 위해 로컬 LLM을 활용한 개인용 문서 검색 에이전트 개발
@@ -21,6 +24,7 @@ Notion 데이터베이스 페이지 기반 RAG 에이전트
 | Layer | Stacks |
 | :--- | :--- |
 | **Language** | Python 3.12 |
+|     **GUI**	 | PySide6|
 | **Data ingestion** | Notion API, LangChain |
 | **Embedding & Vector Store** | Ollama Embeddings(Qwen3-Embedding:4b), ChromaDB |
 | **Answer Generation** | Ollama, LangChain (ChatOllama), Gemma3:12b |
@@ -114,7 +118,13 @@ python -m ingestion.notion_crawler
 - 인덱싱을 마친 뒤 `src/` 디렉터리에서 실행
 
 ```bash
+# GUI
 python main.py
+```
+
+```bash
+# CLI
+python main.py --cli
 ```
 
 - 질문을 입력하면 상위 4개 문서를 검색해 답변 생성
@@ -184,6 +194,7 @@ Capabilities
 ### Solution
 
 - `llm_factory()`의 `reasoning_effort` 파라미터를 `"none"`으로 설정하여 명시적인 Thinking 출력을 비활성화
+- 프로젝트에서 실제 평가에 사용된 데이터셋은 4개 뿐이고, 채점은 단일 컨텍스트에서 정답과 비교하는 단순한 형태 - 따라서 Thinking 기능을 꺼도 평가 결과가 크게 왜곡될 가능성이 낮다고 판단
 
 ```python
 evaluator_llm = llm_factory(
