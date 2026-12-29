@@ -4,7 +4,7 @@
 
 [![Language](https://img.shields.io/badge/language-Korean-green.svg)](README.ko.md)
 
-A RAG-based personal document search agent for Notion database pages.
+A RAG agent app based on User's Notion database pages.
 
 ## 📌 Project Overview
 
@@ -47,7 +47,14 @@ A RAG-based personal document search agent for Notion database pages.
 │   │   └── vector_store.py        # Generate embeddings and store them in Chroma
 │   ├── retrieval/
 │   │   └── retriever.py           # Similarity search
-│   ├── main.py                    # Interactive CLI
+│   └── ui                         # GUI App
+│       ├── main_window.py
+│       ├── styles
+│       │   └── notion_light.qss
+│       ├── theme.py
+│       ├── widgets.py
+│       └── workers.py
+│   ├── main.py                    
 │   └── paths.py                   # Project root and data paths
 ├── .env                           # Local environment variables (create manually, excluded from Git)
 └── requirements.txt
@@ -141,13 +148,11 @@ python -m evaluation.evaluate_rag
 
 Evaluation metrics:
 
-- `context_precision`: Measures the relevance of the retrieved context.
-- `context_recall`: Measures whether the retrieved context contains the information needed to answer the reference question.
-- `page_id_hit`: Checks whether the reference page is included in the retrieval results.
-- `faithfulness`: Measures how well the generated answer is grounded in the retrieved context.
-- `answer_relevancy`: Measures how relevant the generated answer is to the user's question.
-
-- `page_id_hit` was added as a supplementary metric to verify whether the expected reference page ID is included in the retrieval results.
+- `context_precision`: Evaluates whether relevant documents are ranked near the top of the retrieval results.
+- `context_recall`: Measures whether the retrieved context contains all the key information needed to produce the correct answer.
+- `faithfulness`: Measures how faithfully the generated answer reflects the retrieved context to detect potential hallucinations.
+- `answer_relevancy`: Measures how relevant the generated answer is to the question.
+- `page_id_hit`: Indicates whether the reference page is included in the retrieval results.
 
 **Note**
 

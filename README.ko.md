@@ -47,7 +47,14 @@ Notion 데이터베이스 페이지 기반 RAG 에이전트 앱
 │   │   └── vector_store.py        # 임베딩 및 Chroma 저장
 │   ├── retrieval/
 │   │   └── retriever.py           # 유사도 검색
-│   ├── main.py                    # 대화형 CLI
+│   └── ui                         # GUI 앱
+│       ├── main_window.py
+│       ├── styles
+│       │   └── notion_light.qss
+│       ├── theme.py
+│       ├── widgets.py
+│       └── workers.py
+│   ├── main.py                    
 │   └── paths.py                   # 프로젝트 루트 및 데이터 경로
 ├── .env                           # 로컬 환경 변수 (직접 생성, Git 제외)
 └── requirements.txt
@@ -139,11 +146,11 @@ python -m evaluation.evaluate_rag
 
 - 평가 결과는 `data/ragas_results.csv`에 저장됨
 
-- `context_precision`, `context_recall`: 검색 문맥의 관련성과 기준 답변 정보 포함 여부
-- `page_id_hit`: 기준 페이지가 검색 결과에 포함됐는지 여부
-- `faithfulness`: 답변이 검색 문맥에 근거하는 정도
+- `context_precision`: 관련 있는 문서가 검색 결과 상위권에 제대로 배치되었는지 확인
+- `context_recall`: 정답을 도출하는 데 필요한 핵심 정보가 검색된 컨텍스트에 빠짐없이 포함되었는지 측정
+- `faithfulness`: 생성된 답변이 검색된 컨텍스트에 얼마나 충실한지 측정해 환각 여부 확인
 - `answer_relevancy`: 답변이 질문과 관련 있는 정도
-- `page_id_hit`: 검색 결과에 기준이 되는 페이지 ID가 포함되어 있는지 확인하기 위해 추가한 보완 평가 지표
+- `page_id_hit`: 기준 페이지가 검색 결과에 포함됐는지 여부
 
 참고
 - `contexts`는 현재 평가 스크립트에서 점수 계산에 사용되지 않고, 기준 문맥 수를 출력·기록하는 용도로만 사용
